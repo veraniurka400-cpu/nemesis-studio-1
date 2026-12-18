@@ -745,10 +745,10 @@ impl Editor {
                             crate::icons::logo(ui, 26.0);
                             ui.add_space(6.0);
                             ui.label(
-                                RichText::new("rustudio")
-                                    .size(17.5)
+                                RichText::new("NEMESIS STUDIO")
+                                    .size(16.0)
                                     .strong()
-                                    .color(theme::text()),
+                                    .color(theme::accent()),
                             );
                         },
                     );
@@ -756,10 +756,10 @@ impl Editor {
                     crate::icons::logo(ui, if compact { 24.0 } else { 26.0 });
                     ui.add_space(6.0);
                     ui.label(
-                        RichText::new("rustudio")
-                            .size(if compact { 16.0 } else { 17.5 })
+                        RichText::new("NEMESIS STUDIO")
+                            .size(if compact { 14.0 } else { 16.0 })
                             .strong()
-                            .color(theme::text()),
+                            .color(theme::accent()),
                     );
                 }
 
