@@ -29,12 +29,12 @@ pub mod defaults {
     pub const DIVIDER: Color32 = Color32::from_rgb(53, 55, 65);
     pub const TEXT: Color32 = Color32::from_rgb(247, 247, 248);
     pub const TEXT_DIM: Color32 = Color32::from_rgb(165, 167, 174);
-    pub const ACCENT: Color32 = Color32::from_rgb(51, 95, 255);
-    pub const SELECT: Color32 = Color32::from_rgb(25, 153, 255);
-    pub const SELECT_BG: Color32 = Color32::from_rgb(38, 62, 120);
+    pub const ACCENT: Color32 = Color32::from_rgb(214, 166, 59);
+    pub const SELECT: Color32 = Color32::from_rgb(239, 190, 82);
+    pub const SELECT_BG: Color32 = Color32::from_rgb(76, 57, 23);
     pub const HOVER_BG: Color32 = Color32::from_rgb(44, 45, 51);
     /// 3D hover outline (Studio's "Hover Over Color").
-    pub const HOVER_3D: Color32 = Color32::from_rgb(179, 230, 255);
+    pub const HOVER_3D: Color32 = Color32::from_rgb(255, 220, 145);
     pub const FAINT_BG: Color32 = Color32::from_rgb(30, 31, 37);
     /// The Device Simulator (sampled from Studio 0.748's captures): its bar,
     /// the bar's pills (light while their menu is open), the device frame's
