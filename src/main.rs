@@ -1,4 +1,4 @@
-//! rustudio's entry point. The program itself is the library (`src/lib.rs`),
+//! NEMESIS STUDIO entry point. The program itself is the library (`src/lib.rs`),
 //! so `tests/` and `examples/` can use `rustudio::…` instead of including
 //! source files by path.
 //!
@@ -47,13 +47,13 @@ fn should_show_startup_dialog() -> bool {
 }
 
 fn show_startup_error(error: &eframe::Error) {
-    let mut body = format!("Rustudio could not start:\n\n{error}");
+    let mut body = format!("NEMESIS STUDIO could not start:\n\n{error}");
     if let Some(log_path) = rustudio_core::diagnostics::path() {
         body.push_str(&format!("\n\nDiagnostic log:\n{}", log_path.display()));
     }
     rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("Rustudio failed to start")
+        .set_title("NEMESIS STUDIO failed to start")
         .set_description(&body)
         .set_buttons(rfd::MessageButtons::Ok)
         .show();
@@ -64,9 +64,9 @@ fn main() -> eframe::Result<()> {
     rustudio_core::profiler::set_build(option_env!("RUSTUDIO_GIT_SHA").unwrap_or(""));
     let result = rustudio::run();
     match &result {
-        Ok(()) => log::info!("Rustudio exited"),
+        Ok(()) => log::info!("NEMESIS STUDIO exited"),
         Err(error) => {
-            log::error!("Rustudio startup or event loop failed: {error}");
+            log::error!("NEMESIS STUDIO startup or event loop failed: {error}");
             if should_show_startup_dialog() {
                 show_startup_error(error);
             }
