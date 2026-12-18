@@ -33,7 +33,7 @@
 
         <activity
             android:name="io.github.rippelz.rustudio.RustudioActivity"
-            android:label="Rustudio"
+            android:label="NEMESIS STUDIO"
             android:exported="true"
             android:launchMode="singleTask"
             android:screenOrientation="fullUser"
