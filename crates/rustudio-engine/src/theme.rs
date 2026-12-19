@@ -591,8 +591,9 @@ pub fn apply(ctx: &egui::Context) {
         f32::from_bits(SLOT_ITEM_SPACING_X.load(Ordering::Relaxed)),
         f32::from_bits(SLOT_ITEM_SPACING_Y.load(Ordering::Relaxed)),
     );
-    // Studio's menus and panels appear at once (no fades).
-    style.animation_time = 0.0;
+    // Short native egui transitions keep hover, press, selection and popup feedback
+    // feeling responsive without adding a custom per-frame animation workload.
+    style.animation_time = 0.14;
     style.spacing.button_padding = egui::vec2(
         f32::from_bits(SLOT_BUTTON_PADDING_X.load(Ordering::Relaxed)),
         f32::from_bits(SLOT_BUTTON_PADDING_Y.load(Ordering::Relaxed)),
