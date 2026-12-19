@@ -218,29 +218,29 @@ fn ribbon_icon_color(icon: &str) -> Color32 {
             if dark { [247, 247, 255] } else { [32, 38, 48] }
         }
         "cube" | "circle-dot" | "link" | "link-plus" | "sparkles" | "squares-diagonal" | "squares-selected" | "squares" => {
-            if dark { [183, 135, 242] } else { [118, 68, 196] }
+            if dark { [239, 190, 82] } else { [156, 103, 22] }
         }
         "square-minus" => {
             if dark { [240, 120, 120] } else { [196, 52, 52] }
         }
         "mountain" => {
-            if dark { [89, 210, 190] } else { [18, 136, 118] }
+            if dark { [255, 211, 120] } else { [156, 103, 22] }
         }
         "user-plus" | "user-cog" | "accessible" | "hanger" | "shirt" | "checklist" |
         "movie" | "chart-line" => {
-            if dark { [255, 160, 35] } else { [186, 102, 0] }
+            if dark { [255, 190, 76] } else { [156, 103, 22] }
         }
         "app-window" | "square" | "typography" | "forms" | "border-corner-rounded" |
         "layout-list" | "aspect-ratio" => {
-            if dark { [229, 126, 174] } else { [176, 56, 118] }
+            if dark { [255, 218, 145] } else { [156, 103, 22] }
         }
         "file-code" | "indent-increase" | "search" | "list-numbers" | "terminal-2" |
         "terminal" | "point" | "stack-2" | "chart-bar" | "activity" | "binary" => {
-            if dark { [190, 218, 86] } else { [92, 134, 18] }
+            if dark { [225, 177, 77] } else { [130, 86, 18] }
         }
         _ => {
             if dark {
-                return Color32::from_rgb(225, 229, 241);
+                return theme::text();
             } else {
                 return theme::text();
             }
