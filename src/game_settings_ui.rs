@@ -53,8 +53,8 @@ const NAME_LIMIT: usize = 50;
 const DESC_LIMIT: usize = 1000;
 const MAX_THUMBNAILS: usize = 10;
 const MAX_IMAGE_BYTES: usize = 20 * 1024 * 1024;
-const STUDIO_BLUE: Color32 = Color32::from_rgb(0, 162, 255);
-const STUDIO_BLUE_HOVER: Color32 = Color32::from_rgb(38, 178, 255);
+fn studio_blue() -> Color32 { theme::accent() }
+fn studio_blue_hover() -> Color32 { theme::select() }
 const STUDIO_GREEN: Color32 = Color32::from_rgb(52, 199, 89);
 
 /// Sidebar pages in Studio order (with Permissions, Monetization & World
@@ -1815,11 +1815,11 @@ impl Editor {
                 );
                 ui.add_space(3.0);
                 let pill_bg = if is_cloud {
-                    Color32::from_rgba_unmultiplied(0, 162, 255, 32)
+                    theme::accent().gamma_multiply(0.1255)
                 } else {
                     Color32::from_rgba_unmultiplied(240, 200, 90, 28)
                 };
-                let pill_fg = if is_cloud { STUDIO_BLUE } else { theme::warn() };
+                let pill_fg = if is_cloud { studio_blue() } else { theme::warn() };
                 egui::Frame::NONE
                     .fill(pill_bg)
                     .corner_radius(CornerRadius::same(3))
@@ -1909,7 +1909,7 @@ impl Editor {
         };
         ui.horizontal(|ui| {
             let pill_bg = if is_cloud {
-                Color32::from_rgba_unmultiplied(0, 162, 255, 32)
+                theme::accent().gamma_multiply(0.1255)
             } else {
                 Color32::from_rgba_unmultiplied(240, 200, 90, 28)
             };
@@ -2461,7 +2461,7 @@ impl Editor {
 
                 for (pi, fname) in pending_thumb_names.iter().enumerate() {
                     egui::Frame::NONE
-                        .fill(Color32::from_rgba_unmultiplied(0, 162, 255, 18))
+                        .fill(theme::accent().gamma_multiply(0.0706))
                         .stroke(Stroke::new(1.0, STUDIO_BLUE))
                         .corner_radius(CornerRadius::same(5))
                         .inner_margin(egui::Margin::same(8))
@@ -2796,7 +2796,7 @@ impl Editor {
                     let active = d.playability == val;
                     let stroke = if active { STUDIO_BLUE } else { theme::divider() };
                     let fill = if active {
-                        Color32::from_rgba_unmultiplied(0, 162, 255, 20)
+                        theme::accent().gamma_multiply(0.0784)
                     } else {
                         theme::panel_dark()
                     };
@@ -4124,7 +4124,7 @@ fn studio_toggle(ui: &mut egui::Ui, on: &mut bool) -> egui::Response {
     let p = ui.painter();
     let radius = rect.height() * 0.5;
     let bg = if *on {
-        if resp.hovered() { STUDIO_BLUE_HOVER } else { STUDIO_BLUE }
+        if resp.hovered() { studio_blue_hover() } else { STUDIO_BLUE }
     } else if resp.hovered() {
         Color32::from_rgb(76, 80, 92)
     } else {
