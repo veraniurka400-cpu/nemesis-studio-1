@@ -163,7 +163,7 @@ fn box_off() -> Color32 {
 #[inline]
 fn row_sel() -> Color32 {
     if is_dark_theme() && rustudio_engine::theme::select_bg() == rustudio_engine::theme::defaults::SELECT_BG {
-        Color32::from_rgb(19, 35, 93)
+        Color32::from_rgb(76, 57, 23)
     } else {
         rustudio_engine::theme::select_bg()
     }
