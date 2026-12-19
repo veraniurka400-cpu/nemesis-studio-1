@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-512 -512 1024 1024">
 <defs>
- <linearGradient id="tile" x1="0" y1="-470" x2="0" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#2a2f3a"/><stop offset="1" stop-color="#14161c"/></linearGradient>
- <linearGradient id="ga" x1="-280" y1="-320" x2="200" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#8ff0ff"/><stop offset=".45" stop-color="#2cc4ff"/><stop offset="1" stop-color="#0b93f0"/></linearGradient>
- <linearGradient id="gb" x1="-200" y1="0" x2="260" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#139df5"/><stop offset=".55" stop-color="#0a74e0"/><stop offset="1" stop-color="#0650bf"/></linearGradient>
+ <linearGradient id="tile" x1="0" y1="-470" x2="0" y2="470" gradientUnits="userSpaceOnUse"><stop stop-color="#292318"/><stop offset="1" stop-color="#100d08"/></linearGradient>
+ <linearGradient id="ga" x1="-280" y1="-320" x2="200" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0a3"/><stop offset=".45" stop-color="#ffbd32"/><stop offset="1" stop-color="#e88a00"/></linearGradient>
+ <linearGradient id="gb" x1="-200" y1="0" x2="260" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#ffb51b"/><stop offset=".55" stop-color="#e97800"/><stop offset="1" stop-color="#9e3900"/></linearGradient>
  <mask id="round"><rect x="-512" y="-512" width="1024" height="1024" fill="#000"/><rect x="-255" y="-255" width="510" height="510" rx="64" fill="#fff"/></mask>
  <clipPath id="hc"><rect x="-74" y="-87" width="148" height="174"/></clipPath>
  <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".3"/></filter>
