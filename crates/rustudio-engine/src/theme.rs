@@ -18,24 +18,24 @@ use egui::{Color32, CornerRadius, Stroke};
 pub mod defaults {
     use egui::Color32;
 
-    pub const BG: Color32 = Color32::from_rgb(17, 19, 24);
-    pub const PANEL: Color32 = Color32::from_rgb(25, 26, 31);
-    pub const PANEL_ALT: Color32 = Color32::from_rgb(35, 38, 46);
-    pub const PANEL_DARK: Color32 = Color32::from_rgb(25, 28, 35);
+    pub const BG: Color32 = Color32::from_rgb(10, 11, 15);
+    pub const PANEL: Color32 = Color32::from_rgb(18, 20, 26);
+    pub const PANEL_ALT: Color32 = Color32::from_rgb(27, 29, 36);
+    pub const PANEL_DARK: Color32 = Color32::from_rgb(14, 16, 21);
     /// The menu bar.
-    pub const MENU_BAR: Color32 = Color32::from_rgb(13, 15, 20);
+    pub const MENU_BAR: Color32 = Color32::from_rgb(8, 9, 13);
     /// The selected ribbon tab / toggled tool.
-    pub const ACTIVE_TAB: Color32 = Color32::from_rgb(49, 43, 30);
-    pub const DIVIDER: Color32 = Color32::from_rgb(55, 59, 69);
+    pub const ACTIVE_TAB: Color32 = Color32::from_rgb(55, 40, 17);
+    pub const DIVIDER: Color32 = Color32::from_rgb(62, 50, 29);
     pub const TEXT: Color32 = Color32::from_rgb(247, 247, 248);
     pub const TEXT_DIM: Color32 = Color32::from_rgb(158, 165, 177);
     pub const ACCENT: Color32 = Color32::from_rgb(214, 166, 59);
     pub const SELECT: Color32 = Color32::from_rgb(239, 190, 82);
     pub const SELECT_BG: Color32 = Color32::from_rgb(76, 57, 23);
-    pub const HOVER_BG: Color32 = Color32::from_rgb(44, 45, 51);
+    pub const HOVER_BG: Color32 = Color32::from_rgb(42, 34, 22);
     /// 3D hover outline (Studio's "Hover Over Color").
     pub const HOVER_3D: Color32 = Color32::from_rgb(255, 220, 145);
-    pub const FAINT_BG: Color32 = Color32::from_rgb(21, 24, 31);
+    pub const FAINT_BG: Color32 = Color32::from_rgb(15, 17, 22);
     /// The Device Simulator (sampled from Studio 0.748's captures): its bar,
     /// the bar's pills (light while their menu is open), the device frame's
     /// black and dark grey bodies, its side buttons and side frame, and the
@@ -63,11 +63,11 @@ pub mod defaults {
     /// warn, error, success); [`text_on`] picks it over white when it reads better.
     pub const ON_ACCENT: Color32 = Color32::from_rgb(255, 255, 255);
 
-    pub const CORNER_RADIUS_WINDOW: u8 = 10;
-    pub const CORNER_RADIUS_WIDGET: u8 = 7;
-    pub const ITEM_SPACING: [f32; 2] = [8.0, 6.0];
-    pub const BUTTON_PADDING: [f32; 2] = [10.0, 6.0];
-    pub const TAB_BAR_HEIGHT: f32 = 30.0;
+    pub const CORNER_RADIUS_WINDOW: u8 = 12;
+    pub const CORNER_RADIUS_WIDGET: u8 = 9;
+    pub const ITEM_SPACING: [f32; 2] = [9.0, 7.0];
+    pub const BUTTON_PADDING: [f32; 2] = [11.0, 7.0];
+    pub const TAB_BAR_HEIGHT: f32 = 32.0;
     pub const DOCK_SEPARATOR_WIDTH: f32 = 2.0;
 }
 
