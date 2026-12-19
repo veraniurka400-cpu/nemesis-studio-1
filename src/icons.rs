@@ -1,4 +1,4 @@
-//! Rustudio logo, bundled primitive artwork, and Tabler class glyphs.
+//! NEMESIS app logo, bundled primitive artwork, and Tabler class glyphs.
 
 use egui::{Painter, Rect, Sense, Vec2};
 
@@ -17,12 +17,11 @@ pub fn paint_menu_logo(p: &Painter, badge: Rect) {
         rustudio_engine::theme::text()
     };
     paint_logo_texture(p, r, "rustudio-menu-logo", tint, || {
-        let mut icon = image::load_from_memory(LOGO_PNG).expect("embedded Rustudio icon").to_rgba8();
-        for pixel in icon.pixels_mut() {
-            let [r, g, b, a] = pixel.0;
-            let value = r.max(g).max(b);
-            pixel.0 = [255, 255, 255, ((a as u16 * value as u16) / 255) as u8];
-        }
+        // Preserve the official NEMESIS crown-and-N gold artwork in the
+        // menu; converting it to a monochrome mask would erase the brand colors.
+        let icon = image::load_from_memory(LOGO_PNG)
+            .expect("embedded NEMESIS icon")
+            .to_rgba8();
         image::imageops::resize(&icon, 64, 64, image::imageops::FilterType::Lanczos3).into_raw()
     });
 }
