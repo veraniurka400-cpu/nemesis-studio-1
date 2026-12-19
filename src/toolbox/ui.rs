@@ -20,7 +20,7 @@ use rustudio_engine::theme;
 pub struct ToolboxDrag(pub u64);
 
 /// Studio's link blue on the dark theme.
-const LINK: Color32 = Color32::from_rgb(82, 156, 255);
+const LINK: Color32 = Color32::from_rgb(239, 190, 82);
 const GOOD: Color32 = Color32::from_rgb(57, 196, 104);
 #[inline] fn tile() -> Color32 { theme::panel_alt() }
 #[inline] fn tile_hover() -> Color32 { if theme::is_dark() && theme::hover_bg() == theme::panel_alt() { theme::active_tab() } else { theme::hover_bg() } }
