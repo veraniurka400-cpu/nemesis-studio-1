@@ -1034,11 +1034,11 @@ impl Editor {
             p.rect_filled(
                 rail,
                 0.0,
-                Color32::from_rgba_unmultiplied(70, 145, 255, if active { 26 } else { 12 }),
+                theme::accent().gamma_multiply(if active { 0.20 } else { 0.09 }),
             );
             p.line_segment(
                 [Pos2::new(rail.max.x, rail.min.y), Pos2::new(rail.max.x, rail.max.y)],
-                Stroke::new(1.0, Color32::from_rgba_unmultiplied(70, 145, 255, if active { 90 } else { 42 })),
+                Stroke::new(1.0, theme::accent().gamma_multiply(if active { 0.85 } else { 0.48 })),
             );
         }
 
