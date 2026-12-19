@@ -771,7 +771,7 @@ mod c {
     #[inline] pub fn list() -> Color32 { theme::menu_bar() }
     #[inline] pub fn list_sel() -> Color32 {
         if theme::is_dark() && theme::panel() == theme::defaults::PANEL {
-            Color32::from_rgb(19, 35, 93)
+            Color32::from_rgb(76, 57, 23)
         } else {
             theme::select_bg()
         }
