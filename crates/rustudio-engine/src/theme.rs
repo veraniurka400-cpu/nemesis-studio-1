@@ -40,15 +40,15 @@ pub mod defaults {
     /// the bar's pills (light while their menu is open), the device frame's
     /// black and dark grey bodies, its side buttons and side frame, and the
     /// speaker, camera and home button in older bezels.
-    pub const DEVICE_BAR_BG: Color32 = Color32::from_rgb(19, 18, 21);
-    pub const DEVICE_PILL_BG: Color32 = Color32::from_rgb(40, 42, 47);
-    pub const DEVICE_PILL_OPEN_BG: Color32 = Color32::from_rgb(237, 238, 241);
+    pub const DEVICE_BAR_BG: Color32 = Color32::from_rgb(14, 13, 11);
+    pub const DEVICE_PILL_BG: Color32 = Color32::from_rgb(54, 43, 25);
+    pub const DEVICE_PILL_OPEN_BG: Color32 = Color32::from_rgb(239, 190, 82);
     pub const DEVICE_FRAME_BODY: Color32 = Color32::from_rgb(0, 0, 0);
     pub const DEVICE_FRAME_BODY_GREY: Color32 = Color32::from_rgb(11, 11, 11);
     pub const DEVICE_SIDE_BUTTON: Color32 = Color32::from_rgb(42, 42, 42);
     pub const DEVICE_BEZEL_FEATURE: Color32 = Color32::from_rgb(30, 30, 30);
     /// The size chip in the device dropdown.
-    pub const DEVICE_CHIP_BG: Color32 = Color32::from_rgb(44, 46, 52);
+    pub const DEVICE_CHIP_BG: Color32 = Color32::from_rgb(48, 39, 25);
     /// Floating toast notification defaults (derived from the theme palette).
     pub const TOAST_BG: Color32 = PANEL;
     pub const TOAST_TEXT: Color32 = TEXT;
@@ -555,7 +555,7 @@ pub fn apply(ctx: &egui::Context) {
     let win_r = SLOT_CORNER_RADIUS_WINDOW.load(Ordering::Relaxed);
     v.window_corner_radius = CornerRadius::same(win_r);
     v.menu_corner_radius = CornerRadius::same(win_r);
-    // Studio's menus and tooltips sit flat on the view (no drop shadow).
+    // Keep popups crisp and lightweight for mobile performance.
     v.popup_shadow = egui::epaint::Shadow::NONE;
     v.window_stroke = Stroke::new(1.0, divider());
     v.widgets.noninteractive.bg_fill = panel_dark();
