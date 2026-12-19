@@ -27,8 +27,8 @@ use rustudio_engine::theme;
 pub const PRINT: Color32 = Color32::from_rgb(188, 190, 200);
 pub const WARN: Color32 = Color32::from_rgb(245, 118, 48);
 pub const ERROR: Color32 = Color32::from_rgb(231, 87, 80);
-pub const INFO: Color32 = Color32::from_rgb(143, 180, 255);
-pub const SYSTEM: Color32 = Color32::from_rgb(223, 106, 247);
+pub const INFO: Color32 = Color32::from_rgb(239, 190, 82);
+pub const SYSTEM: Color32 = Color32::from_rgb(255, 218, 145);
 pub const SERVER_BAR: Color32 = Color32::from_rgb(0, 204, 103);
 pub const CLIENT_BAR: Color32 = Color32::from_rgb(52, 154, 213);
 const LINE_H: f32 = 15.0;
@@ -279,7 +279,7 @@ pub fn kind_color(k: Kind) -> Color32 {
         Kind::Info => theme::info(),
         Kind::Warn => theme::warn(),
         Kind::Error => theme::error(),
-        Kind::System => Color32::from_rgb(154, 48, 178),
+        Kind::System => Color32::from_rgb(156, 111, 39),
     }
 }
 
