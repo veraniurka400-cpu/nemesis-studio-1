@@ -17,6 +17,10 @@ use super::template_prefs::Entry;
 use super::templates::Kind;
 use super::{ago, creator, dashed_rect, elide, signed_out, unix_now, Do, Listing, MobileTab};
 
+// Gold accent is scoped to the Start Page; the editor keeps its selected theme.
+fn start_page_accent() -> Color32 { Color32::from_rgb(207, 166, 78) }
+fn start_page_select() -> Color32 { Color32::from_rgb(235, 194, 105) }
+
 // ── Theme-adaptive mobile surface helpers ────────────────────────────────────
 
 fn bar_bg() -> Color32 {
@@ -72,7 +76,7 @@ fn chip_bg() -> Color32 {
 }
 
 fn accent_tint_bg() -> Color32 {
-    theme::accent().gamma_multiply(if theme::is_dark() { 0.22 } else { 0.12 })
+    start_page_accent().gamma_multiply(if theme::is_dark() { 0.22 } else { 0.12 })
 }
 
 fn accent_fg() -> Color32 {
@@ -253,7 +257,7 @@ fn paint_mobile_card(
     let tr = Rect::from_min_size(r.min, Vec2::new(r.width(), cs.thumb_h));
     thumb(&p.with_clip_rect(tr), tr);
     let stroke = if active {
-        Stroke::new(1.5, theme::select())
+        Stroke::new(1.5, start_page_select())
     } else {
         Stroke::new(1.0, card_border())
     };
@@ -742,7 +746,6 @@ impl Editor {
                         Layout::left_to_right(Align::Center),
                         |ui| {
                             ui.set_min_width(brand_w);
-                            crate::icons::logo(ui, 26.0);
                             ui.add_space(6.0);
                             ui.label(
                                 RichText::new("rustudio")
@@ -753,7 +756,6 @@ impl Editor {
                         },
                     );
                 } else {
-                    crate::icons::logo(ui, if compact { 24.0 } else { 26.0 });
                     ui.add_space(6.0);
                     ui.label(
                         RichText::new("rustudio")
