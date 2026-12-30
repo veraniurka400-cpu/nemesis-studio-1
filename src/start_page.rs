@@ -272,6 +272,10 @@ const CARD_W: f32 = 176.0;
 const THUMB_H: f32 = 112.0;
 const GAP: f32 = 16.0;
 
+// Gold accent is scoped to the Start Page; the editor keeps its selected theme.
+fn start_page_accent() -> Color32 { Color32::from_rgb(207, 166, 78) }
+fn start_page_select() -> Color32 { Color32::from_rgb(235, 194, 105) }
+
 impl StartPage {
     fn api(ed_client: Option<rustudio_core::assets::SharedClient>, ep: rustudio_account::Endpoints) -> Option<CloudApi> {
         let session = {
@@ -1319,7 +1323,6 @@ impl Editor {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 8.0;
             ui.add_space(10.0);
-            crate::icons::logo(ui, 40.0);
             ui.label(RichText::new("Rustudio").size(22.0).strong().color(theme::text()));
         });
         ui.add_space(11.0);
@@ -1332,7 +1335,7 @@ impl Editor {
                     .corner_radius(CornerRadius::same(6)),
             )
         };
-        if big(ui, "+  New Experience", theme::accent()).on_hover_text(format!("A new Baseplate place ({})", crate::studio_ui::shortcut_label("Ctrl+N"))).clicked() {
+        if big(ui, "+  New Experience", start_page_accent()).on_hover_text(format!("A new Baseplate place ({})", crate::studio_ui::shortcut_label("Ctrl+N"))).clicked() {
             todo.push(Do::Template(self.start.default_template()));
         }
         ui.add_space(if touch { 4.0 } else { 6.0 });
@@ -1838,7 +1841,7 @@ impl Editor {
         if ui.ctx().input(|i| !i.raw.hovered_files.is_empty()) {
             egui::Frame::new()
                 .fill(theme::select_bg())
-                .stroke(Stroke::new(1.0, theme::select()))
+                .stroke(Stroke::new(1.0, start_page_select()))
                 .corner_radius(CornerRadius::same(6))
                 .inner_margin(egui::Margin::symmetric(12, 8))
                 .show(ui, |ui| {
